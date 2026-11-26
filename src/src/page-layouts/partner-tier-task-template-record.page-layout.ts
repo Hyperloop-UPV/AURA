@@ -6,6 +6,7 @@ import {
 import {
   PARTNER_TIER_TASK_TEMPLATE_UNIVERSAL_IDENTIFIER,
 } from '../objects/partner-tier-task-template.object';
+import { PARTNER_TIERS_ON_TEMPLATE_FIELD_ID } from '../fields/task-template-on-tier.field';
 
 export const PARTNER_TIER_TASK_TEMPLATE_RECORD_PAGE_LAYOUT_UNIVERSAL_IDENTIFIER =
   'a1ba0613-b347-4752-b60d-9f753944141e';
@@ -43,6 +44,27 @@ export default definePageLayout({
 
           configuration: {
             configurationType: 'FIELDS',
+          },
+        },
+      ],
+    },
+    {
+      universalIdentifier:
+        '822d2058-5e29-46ad-b8b9-771eac3b74c5',
+      title: 'Partner Tiers',
+      position: 10,
+      icon: 'IconAward',
+      layoutMode: PageLayoutTabLayoutMode.VERTICAL_LIST,
+      widgets: [
+        {
+          universalIdentifier:
+            '697a938e-84a9-4039-9c53-83f811f60876',
+          title: 'Partner Tiers',
+          type: 'FIELD',
+          configuration: {
+            configurationType: 'FIELD',
+            fieldMetadataId: PARTNER_TIERS_ON_TEMPLATE_FIELD_ID,
+            fieldDisplayMode: 'TABLE',
           },
         },
       ],

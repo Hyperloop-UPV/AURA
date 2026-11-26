@@ -4,16 +4,14 @@ import {
 } from 'twenty-sdk/define';
 
 import {
+  PARTNER_TIER_DESCRIPTION_FIELD_UNIVERSAL_IDENTIFIER,
+  PARTNER_TIER_NAME_FIELD_UNIVERSAL_IDENTIFIER,
   PARTNER_TIER_UNIVERSAL_IDENTIFIER,
 } from '../objects/partner-tier.object';
 
 import {
   OPPORTUNITIES_ON_TIER_FIELD_ID,
 } from '../fields/tier-on-opportunity.field';
-
-import {
-  TEMPLATES_ON_TIER_FIELD_ID,
-} from '../fields/tier-on-task-template.field';
 
 export const PARTNER_TIER_RECORD_PAGE_LAYOUT_UNIVERSAL_IDENTIFIER =
   'cbee43ce-ee2b-4fdf-a0e3-f9fa59ad7383';
@@ -46,11 +44,25 @@ export default definePageLayout({
           universalIdentifier:
             'd123a097-11a9-4c5e-bd0f-406e32f26b1b',
 
-          title: 'Details',
-          type: 'FIELDS',
+          title: 'Name',
+          type: 'FIELD',
 
           configuration: {
-            configurationType: 'FIELDS',
+            configurationType: 'FIELD',
+            fieldMetadataId: PARTNER_TIER_NAME_FIELD_UNIVERSAL_IDENTIFIER,
+            fieldDisplayMode: 'FIELD',
+          },
+        },
+        {
+          universalIdentifier:
+            'f10a9dd8-cf78-4e8b-b199-1e2464a98ff7',
+          title: 'Description',
+          type: 'FIELD',
+          configuration: {
+            configurationType: 'FIELD',
+            fieldMetadataId:
+              PARTNER_TIER_DESCRIPTION_FIELD_UNIVERSAL_IDENTIFIER,
+            fieldDisplayMode: 'FIELD',
           },
         },
       ],
@@ -91,39 +103,5 @@ export default definePageLayout({
       ],
     },
 
-    {
-      universalIdentifier:
-        '80c9d5be-28f4-4bcd-9f84-ba811669d46d',
-
-      title: 'Task Templates',
-      position: 20,
-      icon: 'IconChecklist',
-
-      layoutMode:
-        PageLayoutTabLayoutMode.VERTICAL_LIST,
-
-      widgets: [
-        {
-          universalIdentifier:
-            '52906149-a432-49db-94f9-887231f3ded3',
-
-          title: 'Task Templates',
-          type: 'FIELD',
-
-          position: {
-            layoutMode:
-              PageLayoutTabLayoutMode.VERTICAL_LIST,
-            index: 0,
-          },
-
-          configuration: {
-            configurationType: 'FIELD',
-            fieldMetadataId:
-              TEMPLATES_ON_TIER_FIELD_ID,
-            fieldDisplayMode: 'TABLE',
-          },
-        },
-      ],
-    },
   ],
 });

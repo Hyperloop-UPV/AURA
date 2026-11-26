@@ -13,13 +13,14 @@ type Tier = {
   id: string;
   name: string;
   parentTierId: string | null;
+  taskTemplateId: string | null;
 };
 
 type Template = {
   id: string;
   name: string;
   dueAt: string | null;
-  partnerTierId: string | null;
+  partnerTierIds: string[];
 };
 
 const isRecord = (value: unknown): value is JsonRecord =>
@@ -97,6 +98,7 @@ const normalizeTier = (record: JsonRecord): Tier | null => {
     id,
     name,
     parentTierId: relationId(record, 'parentTierId', 'parentTier'),
+    taskTemplateId: relationId(record, 'taskTemplateId', 'taskTemplate'),
   };
 };
 
@@ -109,7 +111,7 @@ const normalizeTemplate = (record: JsonRecord): Template | null => {
     id,
     name,
     dueAt: getString(record, 'dueAt'),
-    partnerTierId: relationId(record, 'partnerTierId', 'partnerTier'),
+    partnerTierIds: [],
   };
 };
 
@@ -207,12 +209,26 @@ const OpportunityPartnerTier = () => {
           a.name.localeCompare(b.name),
       );
 
-      const loadedTemplates = unwrapList(
+      const templatesWithoutTiers = unwrapList(
         templatesResponse,
         'partnerTierTaskTemplates',
       )
         .map(normalizeTemplate)
         .filter((template): template is Template => template !== null);
+      const tierIdsByTemplateId = new Map<string, string[]>();
+
+      for (const tier of loadedTiers) {
+        if (!tier.taskTemplateId) continue;
+
+        const tierIds = tierIdsByTemplateId.get(tier.taskTemplateId) ?? [];
+        tierIds.push(tier.id);
+        tierIdsByTemplateId.set(tier.taskTemplateId, tierIds);
+      }
+
+      const loadedTemplates = templatesWithoutTiers.map((template) => ({
+        ...template,
+        partnerTierIds: tierIdsByTemplateId.get(template.id) ?? [],
+      }));
 
       setTiers(loadedTiers);
       setTemplates(loadedTemplates);
@@ -261,11 +277,15 @@ const OpportunityPartnerTier = () => {
   const inheritedTemplates = templates
     .filter(
       (template) =>
-        template.partnerTierId !== null && order.has(template.partnerTierId),
+        template.partnerTierIds.some((tierId) => order.has(tierId)),
     )
     .sort((a, b) => {
-      const aOrder = a.partnerTierId ? order.get(a.partnerTierId) ?? 0 : 0;
-      const bOrder = b.partnerTierId ? order.get(b.partnerTierId) ?? 0 : 0;
+      const aOrder = Math.min(
+        ...a.partnerTierIds.map((tierId) => order.get(tierId) ?? Infinity),
+      );
+      const bOrder = Math.min(
+        ...b.partnerTierIds.map((tierId) => order.get(tierId) ?? Infinity),
+      );
       return aOrder - bOrder || a.name.localeCompare(b.name);
     });
 
@@ -682,8 +702,11 @@ const OpportunityPartnerTier = () => {
               </div>
             ) : (
               inheritedTemplates.map((template, index) => {
-                const tier = template.partnerTierId
-                  ? tierById.get(template.partnerTierId)
+                const matchedTierId = template.partnerTierIds.find((tierId) =>
+                  order.has(tierId),
+                );
+                const tier = matchedTierId
+                  ? tierById.get(matchedTierId)
                   : undefined;
 
                 return (
