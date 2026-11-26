@@ -6,7 +6,7 @@ import {
 import {
   PARTNER_TIER_TASK_TEMPLATE_UNIVERSAL_IDENTIFIER,
 } from '../objects/partner-tier-task-template.object';
-import { PARTNER_TIERS_ON_TEMPLATE_FIELD_ID } from '../fields/task-template-on-tier.field';
+import { PARTNER_TIER_LINKS_ON_TEMPLATE_FIELD_ID } from '../objects/partner-tier-task-template-link.object';
 
 export const PARTNER_TIER_TASK_TEMPLATE_RECORD_PAGE_LAYOUT_UNIVERSAL_IDENTIFIER =
   'a1ba0613-b347-4752-b60d-9f753944141e';
@@ -63,7 +63,7 @@ export default definePageLayout({
           type: 'FIELD',
           configuration: {
             configurationType: 'FIELD',
-            fieldMetadataId: PARTNER_TIERS_ON_TEMPLATE_FIELD_ID,
+            fieldMetadataId: PARTNER_TIER_LINKS_ON_TEMPLATE_FIELD_ID,
             fieldDisplayMode: 'TABLE',
           },
         },
