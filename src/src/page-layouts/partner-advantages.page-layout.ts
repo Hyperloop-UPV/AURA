@@ -27,10 +27,7 @@ export default definePageLayout({
           universalIdentifier: '4bf0ea32-b59d-434a-ae14-5be2d7827014',
           title: 'Ventajas Partners',
           type: 'FRONT_COMPONENT',
-          position: {
-            layoutMode: PageLayoutTabLayoutMode.VERTICAL_LIST,
-            index: 0,
-          },
+          gridPosition: { row: 0, column: 0, rowSpan: 12, columnSpan: 12 },
           configuration: {
             configurationType: 'FRONT_COMPONENT',
             frontComponentUniversalIdentifier:

@@ -87,11 +87,7 @@ export default definePageLayout({
           title: 'Opportunities',
           type: 'FIELD',
 
-          position: {
-            layoutMode:
-              PageLayoutTabLayoutMode.VERTICAL_LIST,
-            index: 0,
-          },
+          gridPosition: { row: 0, column: 0, rowSpan: 12, columnSpan: 12 },
 
           configuration: {
             configurationType: 'FIELD',
