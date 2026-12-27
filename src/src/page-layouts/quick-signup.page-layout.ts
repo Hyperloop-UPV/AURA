@@ -21,7 +21,6 @@ export default definePageLayout({
           universalIdentifier: '049d9452-a5d8-4bdb-a829-6bab3b8478db',
           title: 'Alta rápida',
           type: 'FRONT_COMPONENT',
-          gridPosition: { row: 0, column: 0, rowSpan: 12, columnSpan: 12 },
           configuration: {
             configurationType: 'FRONT_COMPONENT',
             frontComponentUniversalIdentifier:

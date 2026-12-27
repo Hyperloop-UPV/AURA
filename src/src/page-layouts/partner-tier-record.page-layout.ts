@@ -87,7 +87,6 @@ export default definePageLayout({
           title: 'Opportunities',
           type: 'FIELD',
 
-          gridPosition: { row: 0, column: 0, rowSpan: 12, columnSpan: 12 },
 
           configuration: {
             configurationType: 'FIELD',
